@@ -1,0 +1,5 @@
+# Sandbox image for running AI-written code (used when USE_DOCKER=true)
+# Build:  docker build -t datapilot-sandbox -f deploy/Dockerfile.sandbox deploy/
+FROM python:3.12-slim
+RUN pip install --no-cache-dir pandas numpy matplotlib
+WORKDIR /workspace
