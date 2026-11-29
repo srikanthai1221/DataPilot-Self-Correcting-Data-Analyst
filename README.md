@@ -4,7 +4,9 @@ Ask a business question about your sales data in plain English. A team of AutoGe
 
 > Social Eagle AI Academy · Track 3 Agentic AI · AutoGen
 
-![screenshot]🎥 Demo video: [docs/DataPilot_demo_voiceover.mp4](docs/DataPilot_demo_voiceover.mp4)
+![DataPilot answer and charts](docs/Screenshot%201%20for%20approved%20results.png)
+
+🎥 **Demo video (80 s, with voice-over):** [docs/DataPilot_demo.mp4](docs/DataPilot_demo.mp4)
 
 ## How it works
 
@@ -66,21 +68,25 @@ order_date,region,category,product,units,unit_price,discount
 ```
 **Question:** Which category had the biggest revenue drop in September vs August, and which region caused most of it?
 
-## Sample output
+## Sample output (real run on `sample_data/sales_2026.csv`)
 ```
 ANSWER
-Electronics had the biggest drop: revenue fell from Rs X L in August to Rs Y L in September (down Z%).
+The category with the largest revenue drop is Electronics, and the region responsible
+for most of it is South, with a drop amount of Rs 1662350.65 (16.62 Lakh).
 
 WHERE IT CAME FROM
-South region caused most of the drop; Earbuds X2 and Smartwatch Lite explain most of it.
+South caused 73.1% of the Electronics drop (North 14.8%, East 12.1%).
 
 FILES
-category_trend.png | region_breakdown.png | analysis.py
+revenue_drops_by_category.png | regional_contribution_to_drop.png | analysis.py
 
 SUGGESTED NEXT QUESTION
-Did discounts on Earbuds X2 change between August and September?
+What were the revenue changes for each category in September compared to August?
 ```
-_Replace this block with the real output from your own run._
+
+Agent conversation for this run (shortened): Planner → Coder → Executor **ERROR** (`ValueError: Wedge sizes 'x' must be non negative` in the pie chart) → Coder **Fixed** → Executor OK → Reviewer **APPROVED** → human approved in the app.
+
+![Approved result](docs/Screenshot%202%20for%20approved%20results.png)
 
 ## Done checklist
 - [x] Agents fix a code error on their own (see the ERROR → Fixed step in the conversation; also `tests/`)
